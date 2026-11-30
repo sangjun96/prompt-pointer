@@ -5,11 +5,15 @@ import '../styles/global.css';
 interface Props {
   title?: string;
   description?: string;
+  markdownUrl?: string;
+  jsonLd?: Record<string, unknown>;
 }
 
 const {
   title = 'prompt & pointer',
-  description = 'Personal blog on software craft, design, and systems.',
+  description = 'Personal dev blog sharing notes and experiences from building software.',
+  markdownUrl,
+  jsonLd,
 } = Astro.props;
 ---
 
@@ -20,6 +24,13 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {markdownUrl && (
+      <link rel="alternate" type="text/markdown" title="Markdown version" href={markdownUrl} />
+    )}
+    <link rel="alternate" type="text/plain" title="LLMs Index" href="/llms.txt" />
+    {jsonLd && (
+      <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    )}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />

@@ -1,24 +1,31 @@
 ---
 // src/pages/about.astro
+export const prerender = false;
+
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import { buildAboutJsonLd } from '../lib/structured-data';
+
+const jsonLd = buildAboutJsonLd();
 ---
 
-<BaseLayout title="About — prompt & pointer" description="About prompt & pointer.">
+<BaseLayout
+  title="About — prompt & pointer"
+  description="Personal dev blog by Sangjun Yoon sharing experiences from building software."
+  markdownUrl="/about.md"
+  jsonLd={jsonLd}
+>
   <Header />
   <main class="main-column">
     <section class="about-section">
       <h1 class="about-title">About</h1>
       <p class="about-lead">
-        prompt &amp; pointer is a space for disciplined thoughts on software craft, system architecture, and product design.
+        A personal dev blog by Sangjun Yoon.
       </p>
       <div class="about-body">
         <p>
-          The name reflects the intersection of modern AI prompt engineering and classical pointer arithmetic (*ptr) — marrying high-level intent with foundational systems thinking.
-        </p>
-        <p>
-          We value zero-gradient clarity, flat surfaces, predictable interfaces, and software built for endurance over ephemera.
+          I share notes and lessons from things I build, experiment with, and learn in software development.
         </p>
       </div>
     </section>
