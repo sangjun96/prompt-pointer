@@ -41,6 +41,29 @@ const { Content } = await render(post);
     <Footer />
 </BaseLayout>
 
+<script>
+    const diagrams = document.querySelectorAll<HTMLElement>(".article-content .mermaid");
+    if (diagrams.length) {
+        import("mermaid").then(({ default: mermaid }) => {
+            mermaid.initialize({
+                startOnLoad: false,
+                theme: "base",
+                flowchart: { htmlLabels: false, useMaxWidth: true },
+                themeVariables: {
+                    darkMode: true,
+                    background: "#111113",
+                    primaryColor: "#242428",
+                    primaryTextColor: "#f4f4f6",
+                    primaryBorderColor: "#777780",
+                    lineColor: "#aaaab2",
+                    fontFamily: "Inter, system-ui, sans-serif",
+                },
+            });
+            return mermaid.run({ nodes: diagrams });
+        }).catch((error) => console.error("Could not render Mermaid diagrams:", error));
+    }
+</script>
+
 <style>
     .article-container {
         max-width: 100%;
@@ -123,6 +146,18 @@ const { Content } = await render(post);
     .article-content :global(.image-grid--diagrams img) {
         height: 200px;
         object-fit: contain;
+    }
+
+    .article-content :global(pre.mermaid) {
+        text-align: center;
+        white-space: pre-wrap;
+        border-color: #55555f;
+    }
+
+    .article-content :global(.mermaid .node rect),
+    .article-content :global(.mermaid .node polygon),
+    .article-content :global(.mermaid .node path) {
+        filter: none;
     }
 
     /* Exam diagrams use dark strokes and transparent backgrounds. */
