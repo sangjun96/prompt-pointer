@@ -29,10 +29,10 @@ For example, a question might contain text, a graph, and answer choices. Instead
 
 The revised flow looks like this:
 
-```text
-Exam page
-  → Multimodal LLM: extract questions and associated image locations
-  → Application: crop and save the images from the original page
+```mermaid
+flowchart TD
+    A["Exam page"] --> B["Multimodal LLM: extract questions and associated image locations"]
+    B --> C["Application: crop and save the images from the original page"]
 ```
 
 In the pages below, the red boxes show the image regions the model identified:
